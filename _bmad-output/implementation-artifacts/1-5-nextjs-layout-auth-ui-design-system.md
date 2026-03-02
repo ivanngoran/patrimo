@@ -1,6 +1,6 @@
 # Story 1.5 : Next.js — Layout, Auth UI & Design System
 
-Status: review
+Status: done
 
 ## Story
 
