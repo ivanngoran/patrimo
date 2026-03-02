@@ -10,6 +10,8 @@
     "postinstall": "prisma generate",
     "build": "tsc",
     "lint": "eslint src --ext .ts",
+    "test:arch": "vitest run __tests__/architecture.test.ts",
+    "test": "vitest run",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:migrate:deploy": "prisma migrate deploy",
@@ -30,10 +32,12 @@
     "@types/bcryptjs": "^2.4.6",
     "@types/node": "^22.0.0",
     "bcryptjs": "^2.4.3",
+    "glob": "^11.0.0",
     "nanoid": "^3.3.7",
     "prisma": "^6.1.0",
     "ts-node": "^10.9.2",
-    "typescript": "^5.6.3"
+    "typescript": "^5.6.3",
+    "vitest": "^3.0.0"
   },
   "peerDependencies": {
     "@nestjs/core": "^10.0.0",
