@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Patrimo - UX Design Directions</title>
+    <style>
+        :root {
+            --bg: #0b1220;
+            --surface: #111827;
+            --card: #1f2937;
+            --text: #e5e7eb;
+            --muted: #94a3b8;
+            --border: #334155;
+            --success: #16a34a;
+            --warning: #d97706;
+            --danger: #dc2626;
+            --info: #0284c7;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: Inter, Segoe UI, system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+        }
+
+        .app {
+            max-width: 1300px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .title {
+            font-size: 24px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .sub {
+            color: var(--muted);
+            margin-top: 6px;
+        }
+
+        .controls {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            background: #0f172a;
+            color: var(--text);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+
+        .btn.active {
+            outline: 2px solid #3b82f6;
+        }
+
+        .grid {
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 14px;
+        }
+
+        .dir {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: #0f172a;
+        }
+
+        .dir-head {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #0b1324;
+        }
+
+        .badge {
+            font-size: 12px;
+            color: #cbd5e1;
+            border: 1px solid var(--border);
+            padding: 2px 8px;
+            border-radius: 999px;
+        }
+
+        .preview {
+            padding: 12px;
+            min-height: 320px;
+        }
+
+        .shell {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            overflow: hidden;
+            background: var(--surface);
+            min-height: 295px;
+            display: grid;
+            grid-template-rows: 44px 1fr;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 12px;
+            border-bottom: 1px solid var(--border);
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .layout {
+            display: grid;
+            grid-template-columns: 72px 1fr;
+        }
+
+        .sidebar {
+            border-right: 1px solid var(--border);
+            padding: 8px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .dot {
+            height: 8px;
+            border-radius: 6px;
+            background: #334155;
+        }
+
+        .main {
+            padding: 10px;
+            display: grid;
+            gap: 8px;
+        }
+
+        .kpis {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+        }
+
+        .kpi {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 8px;
+            background: var(--card);
+        }
+
+        .kpi b {
+            font-size: 14px;
+            display: block;
+            margin-top: 4px;
+        }
+
+        .rows {
+            display: grid;
+            gap: 7px;
+        }
+
+        .row {
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            background: #0f172a;
+            padding: 7px 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 12px;
+        }
+
+        .chip {
+            font-size: 11px;
+            border-radius: 999px;
+            padding: 2px 8px;
+            border: 1px solid transparent;
+        }
+
+        .success {
+            color: #bbf7d0;
+            background: rgba(22, 163, 74, .2);
+            border-color: rgba(22, 163, 74, .5);
+        }
+
+        .warning {
+            color: #fde68a;
+            background: rgba(217, 119, 6, .2);
+            border-color: rgba(217, 119, 6, .5);
+        }
+
+        .danger {
+            color: #fecaca;
+            background: rgba(220, 38, 38, .2);
+            border-color: rgba(220, 38, 38, .5);
+        }
+
+        .d1 {
+            --accent: #2563eb;
+            --surface: #111827;
+            --card: #1f2937;
+        }
+
+        .d2 {
+            --accent: #0f766e;
+            --surface: #0f1f1d;
+            --card: #13332f;
+        }
+
+        .d3 {
+            --accent: #7c3aed;
+            --surface: #18112b;
+            --card: #251b3f;
+        }
+
+        .d4 {
+            --accent: #d97706;
+            --surface: #221a0d;
+            --card: #3a2d16;
+        }
+
+        .d5 {
+            --accent: #0284c7;
+            --surface: #0c1f2d;
+            --card: #16354a;
+        }
+
+        .d6 {
+            --accent: #16a34a;
+            --surface: #102312;
+            --card: #1c3921;
+        }
+
+        .d7 {
+            --accent: #e11d48;
+            --surface: #2a101a;
+            --card: #401525;
+        }
+
+        .d8 {
+            --accent: #334155;
+            --surface: #0b1220;
+            --card: #1a2434;
+        }
+
+        .accent {
+            color: var(--accent);
+        }
+
+        .topbar .cta {
+            color: #fff;
+            background: var(--accent);
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-weight: 600;
+        }
+
+        .dir-note {
+            margin-top: 8px;
+            font-size: 12px;
+            color: var(--muted);
+            line-height: 1.4;
+        }
+
+        .footer {
+            margin-top: 14px;
+            color: var(--muted);
+            font-size: 13px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app">
+        <div class="header">
+            <div>
+                <h1 class="title">Patrimo - Design Directions (Step 9)</h1>
+                <div class="sub">8 directions visuelles pour comparer densité, hiérarchie, accents et navigation.</div>
+            </div>
+            <div class="controls" id="controls"></div>
+        </div>
+
+        <div class="grid" id="grid"></div>
+
+        <div class="footer">
+            Astuce: clique sur une direction pour la marquer comme préférée, puis combine les éléments (ex: D2 couleur +
+            D1 densité + D5 cartes KPI).
+        </div>
+    </div>
+
+    <script>
+        const directions = [
+            { id: 'D1', cls: 'd1', tag: 'Balanced BI', note: 'Équilibre classique dashboard-first. Très bon point de départ pour adoption rapide.' },
+            { id: 'D2', cls: 'd2', tag: 'Trust & Stability', note: 'Accent teal orienté fiabilité et maîtrise des opérations.' },
+            { id: 'D3', cls: 'd3', tag: 'Executive Premium', note: 'Palette violette premium pour direction et reportings stratégiques.' },
+            { id: 'D4', cls: 'd4', tag: 'Ops Critical', note: 'Accent amber pour vigilance opérationnelle et traitement des alertes.' },
+            { id: 'D5', cls: 'd5', tag: 'Data Flow', note: 'Orientation analytics avec contraste fort sur widgets et progression.' },
+            { id: 'D6', cls: 'd6', tag: 'Field Friendly', note: 'Approche mobile-terrain: feedback simple, lisibilité immédiate.' },
+            { id: 'D7', cls: 'd7', tag: 'Action Priority', note: 'Accent action fort pour workflows courts et décisions rapides.' },
+            { id: 'D8', cls: 'd8', tag: 'Minimal Neutral', note: 'Neutre extensible pour customisation poussée par tenant.' },
+        ];
+
+        const grid = document.getElementById('grid');
+        const controls = document.getElementById('controls');
+        let selected = null;
+
+        directions.forEach((d) => {
+            const btn = document.createElement('button');
+            btn.className = 'btn';
+            btn.textContent = d.id;
+            btn.onclick = () => selectDirection(d.id);
+            controls.appendChild(btn);
+
+            const card = document.createElement('section');
+            card.className = `dir ${d.cls}`;
+            card.id = d.id;
+            card.innerHTML = `
+        <div class="dir-head">
+          <strong>${d.id} <span class="accent">${d.tag}</span></strong>
+          <span class="badge">Variation</span>
+        </div>
+        <div class="preview">
+          <div class="shell">
+            <div class="topbar">
+              <span>Dashboard Patrimo</span>
+              <span class="cta">Action rapide</span>
+            </div>
+            <div class="layout">
+              <aside class="sidebar">
+                <div class="dot" style="background:var(--accent)"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+                <div class="dot"></div>
+              </aside>
+              <main class="main">
+                <div class="kpis">
+                  <div class="kpi"><span>Total assets</span><b>1 248</b></div>
+                  <div class="kpi"><span>Disponibles</span><b class="accent">312</b></div>
+                  <div class="kpi"><span>Alertes</span><b>18</b></div>
+                </div>
+                <div class="rows">
+                  <div class="row"><span>Stock toner critique</span><span class="chip warning">Warning</span></div>
+                  <div class="row"><span>Attribution validée</span><span class="chip success">Success</span></div>
+                  <div class="row"><span>Asset signalé perdu</span><span class="chip danger">Danger</span></div>
+                </div>
+              </main>
+            </div>
+          </div>
+          <div class="dir-note">${d.note}</div>
+        </div>`;
+            card.onclick = () => selectDirection(d.id);
+            grid.appendChild(card);
+        });
+
+        function selectDirection(id) {
+            selected = id;
+            document.querySelectorAll('.dir').forEach((el) => {
+                el.style.outline = el.id === id ? '2px solid #60a5fa' : 'none';
+            });
+            [...controls.children].forEach((b) => {
+                b.classList.toggle('active', b.textContent === id);
+            });
+            const hash = id.toLowerCase();
+            history.replaceState({}, '', `#${hash}`);
+        }
+
+        if (location.hash) {
+            const hashId = location.hash.replace('#', '').toUpperCase();
+            if (directions.find(d => d.id === hashId)) selectDirection(hashId);
+        }
+    </script>
+</body>
+
+</html>

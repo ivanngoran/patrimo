@@ -1,0 +1,22 @@
+{
+  "name": "@patrimo/shared",
+  "version": "0.1.0",
+  "private": true,
+  "exports": {
+    "./assets": "./src/assets/index.ts",
+    "./sync": "./src/sync/index.ts",
+    "./types": "./src/types/index.ts",
+    "./audit": "./src/audit/index.ts",
+    "./qr": "./src/qr/index.ts",
+    "./email": "./src/email/index.ts"
+  },
+  "scripts": {
+    "build": "tsc",
+    "lint": "eslint src --ext .ts"
+  },
+  "dependencies": {},
+  "devDependencies": {
+    "@patrimo/config": "workspace:*",
+    "typescript": "^5.6.3"
+  }
+}

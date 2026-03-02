@@ -1,0 +1,111 @@
+# generated: 2026-02-23
+# project: Patrimo
+# project_key: patrimo
+# tracking_system: file-system
+# story_location: _bmad-output/implementation-artifacts
+
+# STATUS DEFINITIONS:
+# ==================
+# Epic Status:
+#   - backlog: Epic not yet started
+#   - in-progress: Epic actively being worked on
+#   - done: All stories in epic completed
+#
+# Epic Status Transitions:
+#   - backlog → in-progress: Automatically when first story is created (via create-story)
+#   - in-progress → done: Manually when all stories reach 'done' status
+#
+# Story Status:
+#   - backlog: Story only exists in epic file
+#   - ready-for-dev: Story file created in stories folder
+#   - in-progress: Developer actively working on implementation
+#   - review: Ready for code review (via Dev's code-review workflow)
+#   - done: Story completed
+#
+# Retrospective Status:
+#   - optional: Can be completed but not required
+#   - done: Retrospective has been completed
+#
+# WORKFLOW NOTES:
+# ===============
+# - Epic transitions to 'in-progress' automatically when first story is created
+# - Stories can be worked in parallel if team capacity allows
+# - SM typically creates next story after previous one is 'done' to incorporate learnings
+# - Dev moves story to 'review', then runs code-review (fresh context, different LLM recommended)
+
+generated: "2026-02-28"
+project: Patrimo
+project_key: patrimo
+tracking_system: file-system
+story_location: "_bmad-output/implementation-artifacts"
+
+development_status:
+  # ─────────────────────────────────────────────────────────────
+  # Epic 1 — Fondation Technique & Infrastructure (P0 — Bloquant)
+  # ─────────────────────────────────────────────────────────────
+  epic-1: in-progress
+  1-1-initialisation-monorepo-turborepo: done
+  1-2-schema-prisma-multi-tenancy-rls: done
+  1-3-nestjs-auth-jwt-tenant-middleware: backlog
+  1-4-tests-architecture-ci-cd-pipeline: backlog
+  1-5-nextjs-layout-auth-ui-design-system: backlog
+  1-6-nestjs-module-users-rbac: backlog
+  1-7-module-shared-types-zod-schemas-qr-utils: backlog
+  epic-1-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # Epic 2 — Gestion des Assets (Registry JSONB + QR) (P0 — Cœur produit)
+  # ─────────────────────────────────────────────────────────────
+  epic-2: backlog
+  2-1-api-module-assets-crud-complet: backlog
+  2-2-web-ui-liste-recherche-assets: backlog
+  2-3-web-ui-formulaire-creation-edition-asset-jsonb-dynamique: backlog
+  2-4-fiche-asset-telechargement-qr-code: backlog
+  2-5-import-csv-bulk-detection-doublons: backlog
+  2-6-recuperation-asset-archive-30-jours: backlog
+  epic-2-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # Epic 3 — Attributions & Mouvements (P0 — Traçabilité)
+  # ─────────────────────────────────────────────────────────────
+  epic-3: backlog
+  3-1-api-modules-assignments-movements-append-only: backlog
+  3-2-web-ui-workflow-attribution: backlog
+  3-3-web-ui-recuperation-transfert: backlog
+  3-4-entrees-sorties-de-stock: backlog
+  3-5-vue-mouvements-filtres-avances: backlog
+  3-6-alertes-rappels-notifications: backlog
+  epic-3-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # Epic 4 — BI Dashboards & Rapports (P0 — North Star)
+  # ─────────────────────────────────────────────────────────────
+  epic-4: backlog
+  4-1-api-materialized-views-module-analytics: backlog
+  4-2-web-ui-dashboard-overview-page-accueil: backlog
+  4-3-web-ui-dashboards-couts-attributions: backlog
+  4-4-generation-rapports-pdf-excel: backlog
+  4-5-alertes-intelligentes-ia-basique: backlog
+  epic-4-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # Epic 5 — Application Mobile Offline-First (P0 — Différenciateur)
+  # ─────────────────────────────────────────────────────────────
+  epic-5: backlog
+  5-1-setup-expo-authentification-mobile: backlog
+  5-2-synchronisation-offline-bidirectionnelle: backlog
+  5-3-scanner-qr-code-camera-native: backlog
+  5-4-ajout-rapide-asset-mobile: backlog
+  5-5-vue-mes-equipements-signalement-problemes: backlog
+  epic-5-retrospective: optional
+
+  # ─────────────────────────────────────────────────────────────
+  # Epic 6 — Onboarding & Gestion Multi-Utilisateurs (P0 — Adoption)
+  # ─────────────────────────────────────────────────────────────
+  epic-6: backlog
+  6-1-api-module-tenants-invitations: backlog
+  6-2-workflow-onboarding-guide-6-etapes: backlog
+  6-3-interface-gestion-utilisateurs-admin: backlog
+  6-4-parametres-tenant-branding: backlog
+  6-5-profil-utilisateur-preferences-gdpr: backlog
+  epic-6-retrospective: optional

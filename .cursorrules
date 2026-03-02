@@ -1,0 +1,12 @@
+# Patrimo — Cursor Rules
+
+Voir [AGENTS.md](./AGENTS.md) pour les instructions complètes du projet.
+
+## Règles rapides
+
+- Repository Pattern : `PrismaService` UNIQUEMENT dans `*.repository.ts`
+- Tenant Context : TOUJOURS via `@CurrentTenant()` decorator
+- WebSocket Guards : `@UseGuards(WsAuthGuard, WsThrottlerGuard)` obligatoire
+- Imports shared : TOUJOURS via sous-chemins (`@patrimo/shared/types`, etc.)
+- Soft Delete : jamais de DELETE physique
+- TypeScript strict : `"strict": true` partout, pas de `any`
