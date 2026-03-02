@@ -1,0 +1,14 @@
+import { createParamDecorator, ExecutionContext } from '@nestjs/common';
+import type { Request } from 'express';
+import type { JwtPayload } from '../../auth/interfaces/jwt-payload.interface';
+
+/**
+ * Extrait l'objet user du JWT depuis req.user.
+ * Exemple : @CurrentUser() user: JwtPayload
+ */
+export const CurrentUser = createParamDecorator(
+    (_data: unknown, ctx: ExecutionContext): JwtPayload => {
+        const request = ctx.switchToHttp().getRequest<Request & { user: JwtPayload }>();
+        return request.user;
+    },
+);

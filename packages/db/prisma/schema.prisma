@@ -46,9 +46,10 @@ model User {
   first_name      String
   last_name       String
   role            String    @default("viewer") // admin | manager | viewer
-  expo_push_token String? // nullable — absent si pas d'app mobile
-  department_id   String?   @db.Uuid
-  deleted_at      DateTime? @db.Timestamptz
+  expo_push_token   String? // nullable — absent si pas d'app mobile
+  refresh_token     String? // stocké haché (bcrypt) — NULL après logout
+  department_id     String?   @db.Uuid
+  deleted_at        DateTime? @db.Timestamptz
   created_at      DateTime  @default(now())
   updated_at      DateTime  @updatedAt
 
